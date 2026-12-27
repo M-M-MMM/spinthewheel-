@@ -1,6 +1,6 @@
-# Locker hide and seek
+# Find the Boy
 
-A tapping game: a bank of 18 closed lockers, a child hidden in a random one, and six chances to find them.
+A tapping game: a bank of 18 closed lockers, a child hidden in a random one, and as many goes as it takes to find them. Fewer goes, better grade: A for 1-3, B for 4-6, down to F for 16-18.
 It runs on the Cloudflare Worker `locker-game`.
 
 - `public/index.html`: the whole game. The `SET` block at the top of the script lists the photos and where each door is.
