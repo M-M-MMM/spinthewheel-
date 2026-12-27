@@ -1,0 +1,5 @@
+# This repo is public: the photos (some show children) stay out of it.
+public/img/
+node_modules/
+.wrangler/
+.dev.vars
