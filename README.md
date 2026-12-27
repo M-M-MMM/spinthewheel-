@@ -1,9 +1,10 @@
 # Locker hide and seek
 
-A tapping game: a bank of 18 closed lockers, a child hidden in a random one, and three chances to find them.
+A tapping game: a bank of 18 closed lockers, a child hidden in a random one, and six chances to find them.
 It runs on the Cloudflare Worker `locker-game`.
 
 - `public/index.html`: the whole game. The `SET` block at the top of the script lists the photos and where each door is.
+  Raise `V` there when a photo changes: phones keep photos for a day.
 - `src/index.js`: serves the game under a secret path, so only people with the link can open it.
 
 **The photos are not in this repo, because it is public.** They belong in `public/img/` (git ignores that folder)

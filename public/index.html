@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Locker hide and seek</title>
-<meta name="claude:search" content="A hide-and-seek tapping game. A photo of a bank of eighteen lockers starts with every door closed, and the player has three chances to tap the one with a child hiding inside. Wrong lockers open empty with a big cross; the right one shows a thumbs up.">
+<meta name="claude:search" content="A hide-and-seek tapping game. A photo of a bank of eighteen lockers starts with every door closed, and the player has six chances to tap the one with a child hiding inside. Wrong lockers open empty with a big cross; the right one shows a thumbs up.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700&display=swap">
@@ -14,8 +14,8 @@ main{height:100%;display:flex;flex-direction:column;align-items:center;gap:12px;
 header{width:min(100%,760px);display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1,h2,.go{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(25px,6.5vw,42px)}
-#lives{display:flex;gap:6px;flex:none}
-#lives i{width:30px;height:30px;border-radius:50%;background:var(--sun);border:3px solid var(--deep);position:relative}
+#lives{display:flex;gap:clamp(3px,1vw,6px);flex:none}
+#lives i{width:clamp(19px,5vw,30px);aspect-ratio:1;border-radius:50%;background:var(--sun);border:3px solid var(--deep);position:relative}
 #lives i.gone{background:var(--deep)}
 #lives i.gone::before,#lives i.gone::after,.door.used::before,.door.used::after{content:"";position:absolute;left:12%;right:12%;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:#ff5d6c;transform:rotate(45deg)}
 #lives i.gone::after,.door.used::after{transform:rotate(-45deg)}
@@ -53,7 +53,7 @@ h1{font-size:clamp(25px,6.5vw,42px)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <main>
-<header><h1>Who's in the locker?</h1><div id="lives" role="img" aria-label="3 chances left"></div></header>
+<header><h1>Who's in the locker?</h1><div id="lives" role="img" aria-label="6 chances left"></div></header>
 <div id="fit"><div id="bank"></div></div>
 </main>
 <div id="show" aria-live="assertive">
@@ -90,11 +90,12 @@ const SET={
     {x:85.07,y:50.27,w:14.93,h:49.73,empty:'img/empty17.jpg'}
   ]
 };
-const CHANCES=3, MISS_MS=1700;
+const CHANCES=6, LOOK_MS=2000, MISS_MS=1700; // LOOK_MS: the empty locker on its own, before the cross
 const $=s=>document.querySelector(s), any=a=>a[Math.random()*a.length|0];
 const show=$('#show'),bank=$('#bank');
 
-const img=(src,alt)=>{const e=new Image;e.src=src;e.alt=alt;return e};
+const V=2; // raise this when a photo changes, so phones fetch the new one
+const img=(src,alt)=>{const e=new Image;e.src=src+'?v='+V;e.alt=alt;return e};
 const put=(el,photo,alt)=>el.replaceChildren(img(photo,alt));
 const own=v=>v?[].concat(v):null;
 
@@ -119,7 +120,8 @@ const pick=(i,b)=>{
   show.style.setProperty('--x',r.x+r.width/2+'px');show.style.setProperty('--y',r.y+r.height/2+'px');
   if(i===child){put($('#pic'),any(own(d.child)||SET.child),'Found in the locker!');end('win','Yippee!','');yippee();return}
   left--;b.disabled=true;b.classList.add('used');lives();
-  put($('#pic'),any(own(d.empty)||SET.empty),'An empty locker');show.className='on miss';buzz();timer=setTimeout(back,MISS_MS);
+  put($('#pic'),any(own(d.empty)||SET.empty),'An empty locker');show.className='on';
+  timer=setTimeout(()=>{show.className='on miss';buzz();timer=setTimeout(back,MISS_MS)},LOOK_MS);
 };
 bank.style.cssText=`aspect-ratio:${SET.ratio};width:min(100cqw,100cqh*${SET.ratio})`;
 put(bank,SET.closed,'The bank of lockers, all closed');
